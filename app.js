@@ -5,12 +5,12 @@ import { getFirestore, doc, setDoc, getDoc, collection, query, where, getDocs, s
 import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-functions.js";
 
 const firebaseConfig = {
-  apiKey: "PASTE_YOUR_FIREBASE_API_KEY",
-  authDomain: "PASTE_YOUR_PROJECT.firebaseapp.com",
-  projectId: "PASTE_YOUR_PROJECT_ID",
-  storageBucket: "PASTE_YOUR_PROJECT.appspot.com",
-  messagingSenderId: "PASTE_YOUR_MESSAGING_SENDER_ID",
-  appId: "PASTE_YOUR_APP_ID"
+  apiKey: "AIzaSyCVDKR3AkY32azAKKeJVd6ujQs3mGMDbi0",
+  authDomain: "lalosala.firebaseapp.com",
+  projectId: "lalosala",
+  storageBucket: "lalosala.firebasestorage.app",
+  messagingSenderId: "225725383414",
+  appId: "1:225725383414:web:07c18b07aebdbf099222d7"
 };
 const $ = id => document.getElementById(id);
 const ranks = ["PVT","PV2","PFC","SPC","CPL","SGT","SSG","SFC","MSG","1SG","SGM","CSM","2LT","1LT","CPT","MAJ","LTC","COL","BG","MG","LTG","GEN"];
