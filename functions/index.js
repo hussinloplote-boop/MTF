@@ -4,16 +4,13 @@ const { defineSecret } = require('firebase-functions/params');
 const admin = require('firebase-admin');
 
 admin.initializeApp();
-
 const db = admin.firestore();
 const OWNER_UID = defineSecret('OWNER_UID');
 
 const LEADERS = new Set(['admin', 'mtf_chief', 'mtf_deputy_chief']);
 
 function requireAuth(req) {
-  if (!req.auth) {
-    throw new HttpsError('unauthenticated', 'سجّل الدخول أولاً.');
-  }
+  if (!req.auth) throw new HttpsError('unauthenticated', 'سجّل الدخول أولاً.');
   return req.auth;
 }
 
@@ -81,7 +78,6 @@ exports.reviewMembership = onCall(async (req) => {
       });
     } else {
       const rank = String(req.data?.rank || 'PVT');
-
       const allowedRanks = [
         'PVT','PV2','PFC','SPC','CPL','SGT','SSG','SFC',
         'MSG','1SG','SGM','CSM','2LT','1LT','CPT','MAJ',
@@ -115,9 +111,7 @@ exports.reviewMembership = onCall(async (req) => {
     tx.set(db.collection('auditLogs').doc(), {
       actorUid: actor.uid,
       actorRole: actor.token.role,
-      action: decision === 'approved'
-        ? 'membership_approved'
-        : 'membership_rejected',
+      action: decision === 'approved' ? 'membership_approved' : 'membership_rejected',
       targetUid: uid,
       createdAt: admin.firestore.FieldValue.serverTimestamp()
     });
